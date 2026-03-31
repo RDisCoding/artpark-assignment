@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  citecolor=blue
+}
+
+\title{Cross-District Hindi ASR on Spontaneous Speech\\\large SPIRe Lab Internship Assignment Report}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report presents LoRA fine-tuning of Whisper-small on Vaani Hindi for cross-district automatic speech recognition, including data-efficiency analysis, OOD evaluation and mitigation, and spontaneous-speech error analysis.
+\end{abstract}
+
+\section{Problem Statement}
+Briefly describe the assignment goals and constraints.
+
+\section{Dataset and Split Strategy}
+Summarize the Vaani subset used, district split, and train/val/ID/OOD construction.
+
+\section{Model and Training Setup}
+Document model choice (Whisper-small), LoRA setup, hardware, and key hyperparameters.
+
+\section{Task 1: Data-Efficiency Study}
+Include baseline and fine-tuned results.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Training Hours & ID WER & ID CER \\
+\midrule
+0 (baseline) & -- & -- \\
+10 & -- & -- \\
+20 & -- & -- \\
+30 & -- & -- \\
+50 & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Data-efficiency results.}
+\label{tab:efficiency}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{../logs/efficiency_curve.png}
+  \caption{Data-efficiency curve from training hours vs ID-test WER.}
+  \label{fig:efficiency}
+\end{figure}
+
+\section{Task 2: OOD Generalization and Mitigation}
+Report per-district OOD WER, generalization gap ($\Delta\mathrm{WER}=\mathrm{WER}_{OOD}-\mathrm{WER}_{ID}$), and mitigation impact.
+
+\section{Task 3: Spontaneous-Speech Error Analysis}
+Summarize substitution/deletion/insertion breakdown, sentence-final drops, and noise-bin WER trends.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{../logs/error_analysis/error_analysis_plots.png}
+  \caption{Error analysis plots.}
+  \label{fig:error-analysis}
+\end{figure}
+
+\section{Observations and Limitations}
+List key findings and practical limitations.
+
+\section{Conclusion}
+State final takeaways and future improvements.
+
+\end{document}

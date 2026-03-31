@@ -1,0 +1,54 @@
+# configs/lora_config.yaml
+# ─────────────────────────────────────────────────────────────
+# LoRA adapter + training hyperparameters for whisper-small
+# on Vaani Hindi spontaneous speech.
+# ─────────────────────────────────────────────────────────────
+
+model:
+  base: openai/whisper-small
+  language: hi
+  task: transcribe
+
+lora:
+  r: 32
+  lora_alpha: 64
+  target_modules:
+    - q_proj
+    - v_proj
+  lora_dropout: 0.05
+  bias: none
+  task_type: SEQ_2_SEQ_LM
+
+training:
+  per_device_train_batch_size: 16
+  per_device_eval_batch_size: 8
+  gradient_accumulation_steps: 2      # effective batch = 32
+  learning_rate: 1.0e-3
+  warmup_steps: 100
+  num_train_epochs: 5
+  evaluation_strategy: epoch
+  save_strategy: epoch
+  load_best_model_at_end: true
+  metric_for_best_model: wer
+  greater_is_better: false
+  predict_with_generate: true
+  generation_max_length: 225
+  fp16: true
+  logging_steps: 25
+  dataloader_num_workers: 2
+  seed: 42
+
+data:
+  sampling_rate: 16000
+  val_fraction: 0.10
+  train_hours: [10, 20, 30, 50]
+  ood_sample_per_district: 200         # Task 2 mitigation cap
+
+mitigation:
+  learning_rate: 5.0e-4               # continued fine-tune LR
+  num_train_epochs: 3
+
+paths:
+  data_dir: ./data/vaani_hindi
+  output_dir: ./checkpoints
+  log_dir: ./logs
